@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAKSI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="school-phase" hidden>
+ <div class="baris">
+  <h1>SAKSI <small class="sub">Jumat, di sekolah</small></h1>
+  <a class="kembali" href="../Saksi-web/html/index.html" onclick="return confirm('Keluar dari game? Progresmu akan hilang.')">Ke website</a>
+ </div>
+ <p class="q" id="goal"></p>
+ <div class="stage"><canvas id="cv" width="640" height="384"></canvas><div id="dlg" hidden></div></div>
+ <div class="pad">
+  <div class="dpad"><button class="u" data-k="up" aria-label="atas">▲</button><button class="l" data-k="left" aria-label="kiri">◀</button><button class="dn" data-k="down" aria-label="bawah">▼</button><button class="r" data-k="right" aria-label="kanan">▶</button></div>
+  <button class="go" id="talk">Bicara (E)</button>
+ </div>
+</section>
+<main id="chat-phase" hidden>
+<header>
+ <div class="top"><h1>SAKSI</h1><a class="kembali" href="../Saksi-web/html/index.html" onclick="return confirm('Keluar dari game? Progresmu akan hilang.')">Ke website</a><label><input type="checkbox" id="relax"> mode santai (tanpa timer)</label></div>
+ <div class="st"><div><small><span>Trust Sarah</span><span id="tv">50</span></small><div class="bar"><i id="tb"></i></div></div><div><small><span>Aura di kelas</span><span id="av">50</span></small><div class="bar au"><i id="ab"></i></div></div></div>
+</header>
+<div id="chat" aria-live="polite"></div>
+<div id="act"></div>
+</main>
+<script src="js/util.js"></script>
+<script src="js/story.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/school.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

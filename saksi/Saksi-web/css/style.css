@@ -1,0 +1,269 @@
+/* ---------- 1. Warna ---------- */
+:root {
+  --bg: #efeafc;
+  --panel: #ffffff;
+  --ink: #1d1740;
+  --mute: #625c8a;
+  --accent: #d42a63;
+  --line: #cfc6ee;
+  --bubble: #e2dcf6;
+  --sun: #ffd23f;
+  --pop: 4px 4px 0 var(--ink);
+}
+
+/* ---------- 2. Dasar ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  font-family: "Literata", Georgia, serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+h1, h2, h3, .logo, nav, .btn-play, .btn-ghost, summary, .opsi {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  max-width: 12ch;
+  margin-bottom: 20px;
+}
+h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 12px; }
+h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+p { max-width: 62ch; }
+
+main section { max-width: 1040px; margin: 0 auto; padding: 72px 24px; }
+
+/* Stabilo kuning di kata penting */
+.hl { background: linear-gradient(transparent 55%, var(--sun) 55%); padding: 0 4px; }
+
+/* ---------- 3. Header ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--panel);
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo { font-weight: 800; font-size: 1.4rem; color: var(--ink); text-decoration: none; }
+nav { display: flex; gap: 18px; }
+nav a { color: var(--mute); text-decoration: none; font-weight: 600; }
+nav a:hover { color: var(--accent); }
+
+/* ---------- 4. Tombol ---------- */
+.btn-play, .btn-ghost {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--pop);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn-play { background: var(--sun); }
+.btn-ghost { background: var(--panel); }
+.btn-play:hover, .btn-ghost:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn-play:active, .btn-ghost:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+/* ---------- 5. Hero ---------- */
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.hero-text p { font-size: 1.15rem; }
+.aksi { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+.chat-wrap { position: relative; }
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px;
+}
+.msg {
+  background: var(--bubble);
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  max-width: 85%;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.4;
+}
+.msg b { display: block; font-size: 0.78rem; color: var(--mute); }
+.seen { font-size: 0.82rem; color: var(--mute); text-align: center; margin: 0 auto; }
+.you {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 16px 16px 4px 16px;
+  font-weight: 800;
+}
+
+/* Chat muncul berurutan */
+.chat > * { opacity: 0; animation: masuk 0.5s ease forwards; }
+.chat > :nth-child(1) { animation-delay: 0.3s; }
+.chat > :nth-child(2) { animation-delay: 1s; }
+.chat > :nth-child(3) { animation-delay: 1.7s; }
+.chat > :nth-child(4) { animation-delay: 2.6s; }
+.chat > :nth-child(5) { animation-delay: 3.6s; }
+@keyframes masuk { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Stiker melayang di sekitar chat */
+.stk {
+  position: absolute;
+  background: var(--sun);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 6px 12px;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: goyang 3.5s ease-in-out infinite;
+}
+.s1 { top: -18px; right: -10px; --r: 6deg; }
+.s2 { bottom: 70px; left: -22px; --r: -7deg; background: #c9f0d8; animation-delay: -1.2s; }
+.s3 { bottom: -20px; right: 16px; --r: 4deg; background: #bfe3ff; animation-delay: -2.4s; }
+@keyframes goyang {
+  0%, 100% { transform: rotate(var(--r)) translateY(0); }
+  50% { transform: rotate(var(--r)) translateY(-6px); }
+}
+
+/* ---------- 6. Muncul saat di-scroll ---------- */
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.js .reveal.tampil { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat > *, .stk { animation: none; opacity: 1; }
+  .stk { transform: rotate(var(--r)); }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- 7. Isi section ---------- */
+.rincian { list-style: none; margin-top: 16px; max-width: 760px; }
+.rincian li {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 2px solid var(--ink);
+}
+.rincian li:last-child { border-bottom: 2px solid var(--ink); }
+.rincian b { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.05rem; }
+
+.dampak-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 16px; }
+.dampak-grid > div { border-top: 4px solid var(--accent); padding-top: 14px; }
+
+/* Mitos vs fakta */
+.mitos-list { margin-top: 20px; max-width: 760px; }
+details {
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--pop);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1.1rem;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { margin-top: 10px; }
+
+/* Kuis */
+.kuis-kotak {
+  margin-top: 20px;
+  max-width: 640px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 24px;
+}
+.progres { font-size: 0.85rem; color: var(--mute); margin-bottom: 6px; }
+.kuis-kotak h3 { font-size: 1.3rem; margin-bottom: 16px; }
+.opsi {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.opsi:hover { background: var(--sun); }
+.hasil h3 { font-size: 1.8rem; }
+.hasil p { margin: 10px 0 16px; }
+
+/* Cara melapor */
+#lapor ol { list-style: none; counter-reset: langkah; margin-top: 16px; max-width: 760px; }
+#lapor li { counter-increment: langkah; position: relative; padding: 0 0 22px 52px; }
+#lapor li::before {
+  content: counter(langkah);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+}
+
+/* ---------- 8. Footer dan fokus ---------- */
+footer { border-top: 2px solid var(--ink); padding: 28px 24px; text-align: center; color: var(--mute); }
+footer p { margin: 0 auto; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 9. HP ---------- */
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; padding: 12px 16px; }
+  nav { order: 3; width: 100%; overflow-x: auto; gap: 16px; padding-bottom: 4px; white-space: nowrap; }
+  main section { padding: 48px 16px; }
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+  .s2 { left: -6px; }
+  .s1 { right: -4px; }
+  .dampak-grid { grid-template-columns: 1fr; }
+  .rincian li { grid-template-columns: 1fr; gap: 4px; }
+  .kuis-kotak { padding: 18px; }
+}
